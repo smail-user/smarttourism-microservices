@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartTourism – Explorez le Maroc</title>
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        /* Bouton profil */
+        .profile-button {
+            background: #fff;
+            color: #007bff;
+            border: 2px solid #007bff;
+            border-radius: 25px;
+            padding: 6px 15px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 20px;
+            transition: 0.2s;
+        }
+        .profile-button:hover {
+            background: #007bff;
+            color: #fff;
+        }
+
+        /* Menu dropdown */
+        .profile-dropdown {
+            position: absolute;
+            right: 20px;
+            top: 70px;
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            min-width: 220px;
+            display: none;
+            z-index: 999;
+        }
+        .profile-dropdown p {
+            margin: 4px 0;
+            font-size: 14px;
+        }
+        .profile-dropdown button {
+            margin-top: 8px;
+            width: 100%;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            background: #ff4d4f;
+            color: #fff;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔵 HEADER -->
+<header class="main-header">
+    <div class="header-logo">Smart<span>Tourism</span></div>
+
+    <nav class="main-nav">
+
+        <a href="/index.html">Home</a>
+        <a href="/destinations.html">Destinations</a>
+        <a href="/search.html">Recherche</a>
+
+        <!-- Visible si NON connecté -->
+        <a href="/login.html" class="guest-only">Login</a>
+        <a href="/register.html" class="guest-only">Register</a>
+
+        <!-- Bouton Profil visible SI connecté -->
+        <button id="profile-button" class="profile-button" style="display:none;" onclick="toggleProfileMenu()">
+            👤 <span id="profile-name-small"></span>
+        </button>
+
+        <!-- Menu déroulant -->
+        <div id="profile-dropdown" class="profile-dropdown">
+            <p><strong>Nom :</strong> <span id="profile-name"></span></p>
+            <p><strong>Email :</strong> <span id="profile-email"></span></p>
+            <button onclick="logout()">Se déconnecter</button>
+        </div>
+
+    </nav>
+</header>
+
+
+<!-- 🟠 HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Explorez le Maroc intelligemment</h1>
+        <p>Des dunes aux montagnes, trouvez vos prochaines destinations.</p>
+
+        <button class="btn-primary" onclick="window.location.href='/destinations.html'">
+            Voir les destinations
+        </button>
+    </div>
+</section>
+
+<footer class="main-footer">
+    © 2025 SmartTourism – Tous droits réservés.
+</footer>
+
+<script>
+    // Récupération user
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (user) {
+        // Cacher Login/Register
+        document.querySelectorAll(".guest-only").forEach(el => el.style.display = "none");
+
+        // Afficher bouton profil
+        document.getElementById("profile-button").style.display = "inline-block";
+
+        // Remplir infos
+        document.getElementById("profile-name-small").textContent = user.name;
+        document.getElementById("profile-name").textContent = user.name;
+        document.getElementById("profile-email").textContent = user.email;
+    }
+
+    // Toggle menu
+    function toggleProfileMenu() {
+        const menu = document.getElementById("profile-dropdown");
+        menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    // Déconnexion
+    function logout() {
+        localStorage.removeItem("user");
+        window.location.reload();
+    }
+</script>
+
+</body>
+</html>
